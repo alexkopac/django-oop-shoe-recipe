@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог Обуви и Рецептов</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f9f9f9; }
+        h1, h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 40px; background: white; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .recipe-card { background: white; border: 1px solid #ddd; padding: 20px; margin-bottom: 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1>Панель управления Django (ООП Проект)</h1>
+    <hr>
+
+    <!-- СЕКЦИЯ ОБУВИ -->
+    <h2>Каталог взуття</h2>
+    <table>
+        <tr>
+            <th>Производитель</th>
+            <th>Вид</th>
+            <th>Тип</th>
+            <th>Размер</th>
+            <th>Цвет</th>
+            <th>Цена</th>
+        </tr>
+        {% for shoe in shoes %}
+        <tr>
+            <td><b>{{ shoe.manufacturer }}</b></td>
+            <td>{{ shoe.shoe_type }}</td>
+            <td>{{ shoe.get_gender_type_display }}</td>
+            <td>{{ shoe.size }}</td>
+            <td>{{ shoe.color }}</td>
+            <td>{{ shoe.price }} грн</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Обувь еще не добавлена.</td></tr>
+        {% endfor %}
+    </table>
+
+    <!-- СЕКЦИЯ РЕЦЕПТОВ -->
+    <h2>Каталог рецептів</h2>
+    {% for recipe in recipes %}
+    <div class="recipe-card">
+        <h3>{{ recipe.title }}</h3>
+        <p><b>Кухня:</b> {{ recipe.cuisine }} | <b>Тип:</b> {{ recipe.recipe_type }} | <b>Автор:</b> {{ recipe.author }}</p>
+        
+        <h4>Ингредиенты:</h4>
+        <ul>
+            <!-- Изящно бьем текст по строкам прямо в шаблоне Django -->
+            {% for ingredient in recipe.ingredients.splitlines %}
+                {% if ingredient %}<li>{{ ingredient }}</li>{% endif %}
+            {% endfor %}
+        </ul>
+
+        <h4>Описание:</h4>
+        <p>{{ recipe.description }}</p>
+
+        {% if recipe.video_link %}
+            <p><a href="{{ recipe.video_link }}" target="_blank">Смотреть видео-рецепт</a></p>
+        {% endif %}
+    </div>
+    {% empty %}
+        <p>Рецепты еще не добавлены.</p>
+    {% endfor %}
+
+</body>
+</html>
